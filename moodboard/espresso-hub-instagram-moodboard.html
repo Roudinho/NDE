@@ -1,0 +1,478 @@
+<title>Espresso Hub — Instagram Mood Board</title>
+<style>
+  :root {
+    --navy: #1E2A52;
+    --navy-deep: #141D3B;
+    --cream: #F1ECE1;
+    --paper: #E9E2D3;
+    --crema: #C99A5B;
+    --espresso: #3B2A20;
+    --steam: #8C96AB;
+    --ink: #232B45;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px 96px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--crema);
+    font-weight: 700;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background: var(--navy);
+    color: var(--cream);
+    padding: 88px 24px 72px;
+    margin-bottom: 72px;
+  }
+  .hero-inner { max-width: 1080px; margin: 0 auto; }
+  .hero h1 {
+    font-size: clamp(56px, 10vw, 120px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+    text-transform: lowercase;
+    text-wrap: balance;
+  }
+  .hero h1 .dot { color: var(--crema); }
+  .hero .sub {
+    margin-top: 24px;
+    font-size: 17px;
+    color: #C8CEDE;
+    max-width: 46ch;
+  }
+  .hero .meta {
+    margin-top: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--steam);
+  }
+  .hero .meta strong { color: var(--cream); font-weight: 600; }
+
+  /* ---------- Sections ---------- */
+  section { margin-bottom: 80px; }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+  .sec-head h2 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--navy);
+  }
+  .sec-note {
+    color: #6B7183;
+    font-size: 15px;
+    max-width: 62ch;
+    margin-bottom: 28px;
+  }
+
+  /* ---------- Palette ---------- */
+  .palette {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+  }
+  .swatch {
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(30, 42, 82, 0.12);
+    background: #fff;
+  }
+  .swatch .chip { height: 110px; }
+  .swatch .info { padding: 12px 14px; }
+  .swatch .name { font-weight: 700; font-size: 14px; color: var(--navy); }
+  .swatch .hex {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 12px;
+    color: #6B7183;
+    letter-spacing: 0.04em;
+  }
+  .swatch .use { font-size: 12px; color: #6B7183; margin-top: 4px; }
+
+  /* ---------- Typography ---------- */
+  .type-board {
+    background: #fff;
+    border: 1px solid rgba(30, 42, 82, 0.12);
+    border-radius: 6px;
+    padding: 40px 36px;
+    display: grid;
+    gap: 32px;
+  }
+  .type-row { display: grid; gap: 6px; }
+  .type-label { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--crema); font-weight: 700; }
+  .t-display {
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    text-transform: lowercase;
+    color: var(--navy);
+    line-height: 1.05;
+  }
+  .t-caps {
+    font-size: 15px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--espresso);
+    font-weight: 600;
+  }
+  .t-body { font-size: 16px; color: var(--ink); max-width: 58ch; }
+
+  /* ---------- Instagram grid ---------- */
+  .phone {
+    max-width: 460px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid rgba(30, 42, 82, 0.14);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 24px 48px -24px rgba(20, 29, 59, 0.35);
+  }
+  .profile {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 18px 14px;
+  }
+  .avatar {
+    width: 62px; height: 62px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--cream);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 22px;
+    flex: none;
+    border: 2px solid var(--crema);
+  }
+  .profile .handle { font-weight: 700; font-size: 15px; color: var(--navy); }
+  .profile .bio { font-size: 12.5px; color: #6B7183; line-height: 1.45; }
+
+  .highlights {
+    display: flex;
+    gap: 16px;
+    padding: 4px 18px 16px;
+    overflow-x: auto;
+  }
+  .hl { text-align: center; flex: none; }
+  .hl .ring {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    border: 1.5px solid var(--crema);
+    display: grid;
+    place-items: center;
+    background: var(--cream);
+    color: var(--navy);
+  }
+  .hl .ring svg { width: 24px; height: 24px; }
+  .hl span { display: block; font-size: 11px; margin-top: 5px; color: var(--ink); }
+
+  .ig-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: #fff;
+  }
+  .tile {
+    aspect-ratio: 1 / 1;
+    position: relative;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .tile .tag {
+    position: absolute;
+    left: 8px;
+    bottom: 8px;
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: rgba(20, 29, 59, 0.72);
+    color: var(--cream);
+    padding: 3px 7px;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+  .tile.quote {
+    background: var(--navy);
+    color: var(--cream);
+    padding: 12px;
+  }
+  .tile.quote p {
+    font-size: clamp(11px, 2.6vw, 15px);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    text-transform: lowercase;
+    text-align: center;
+    line-height: 1.3;
+  }
+  .tile.quote .dot { color: var(--crema); }
+
+  .tile.photo-cup { background: radial-gradient(circle at 50% 42%, var(--crema) 0 26%, var(--espresso) 26% 34%, var(--paper) 34%); }
+  .tile.photo-beans { background:
+    radial-gradient(ellipse 18% 12% at 25% 30%, var(--espresso) 98%, transparent),
+    radial-gradient(ellipse 18% 12% at 62% 22%, #4E3827 98%, transparent),
+    radial-gradient(ellipse 18% 12% at 44% 55%, var(--espresso) 98%, transparent),
+    radial-gradient(ellipse 18% 12% at 76% 62%, #4E3827 98%, transparent),
+    radial-gradient(ellipse 18% 12% at 22% 74%, var(--espresso) 98%, transparent),
+    radial-gradient(ellipse 18% 12% at 58% 84%, #4E3827 98%, transparent),
+    var(--crema); }
+  .tile.photo-pour { background: linear-gradient(180deg, var(--paper) 0 58%, var(--espresso) 58% 78%, var(--crema) 78%); }
+  .tile.photo-bar { background: linear-gradient(115deg, var(--navy-deep) 0 45%, var(--navy) 45% 72%, #2C3A6B 72%); }
+  .tile.photo-latte { background: radial-gradient(circle at 50% 55%, var(--cream) 0 12%, var(--crema) 12% 30%, var(--espresso) 30% 40%, var(--navy) 40%); }
+  .tile.photo-bag { background: linear-gradient(180deg, var(--crema) 0 30%, var(--navy) 30%); }
+
+  .grid-caption { text-align: center; font-size: 13px; color: #6B7183; margin-top: 18px; }
+
+  /* ---------- Pillars ---------- */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .pillar {
+    background: #fff;
+    border: 1px solid rgba(30, 42, 82, 0.12);
+    border-top: 4px solid var(--navy);
+    border-radius: 6px;
+    padding: 22px 20px;
+  }
+  .pillar:nth-child(2) { border-top-color: var(--crema); }
+  .pillar:nth-child(3) { border-top-color: var(--espresso); }
+  .pillar:nth-child(4) { border-top-color: var(--steam); }
+  .pillar h3 { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+  .pillar .freq { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--crema); font-weight: 700; }
+  .pillar p { font-size: 14px; color: #565D72; margin-top: 8px; }
+
+  /* ---------- Voice & hashtags ---------- */
+  .voice {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 720px) { .voice { grid-template-columns: 1fr; } }
+  .voice-card {
+    background: #fff;
+    border: 1px solid rgba(30, 42, 82, 0.12);
+    border-radius: 6px;
+    padding: 24px 22px;
+  }
+  .voice-card h3 { font-size: 15px; font-weight: 800; color: var(--navy); margin-bottom: 12px; }
+  .voice-card ul { list-style: none; display: grid; gap: 10px; }
+  .voice-card li { font-size: 14.5px; padding-left: 18px; position: relative; }
+  .voice-card li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 9px;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--crema);
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags span {
+    background: var(--navy);
+    color: var(--cream);
+    font-size: 13px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .tags span.alt { background: var(--paper); color: var(--navy); border: 1px solid rgba(30,42,82,0.18); }
+
+  footer {
+    text-align: center;
+    font-size: 12.5px;
+    color: #8A8F9E;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+</style>
+
+<div class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Instagram Mood Board</p>
+    <h1>espresso hub<span class="dot">.</span></h1>
+    <p class="sub">Οπτική ταυτότητα για το feed: το βαθύ navy της taf, το κρεμ του χαρτιού και το χρυσαφί της crema. Καθαρό, ζεστό, specialty — χωρίς φασαρία.</p>
+    <div class="meta">
+      <span><strong>Brand</strong> · Espresso Hub, Κόρινθος</span>
+      <span><strong>Συνεργασία</strong> · taf specialty coffee</span>
+      <span><strong>Ύφος</strong> · minimal &amp; ζεστό</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section>
+    <div class="sec-head"><h2>Παλέτα</h2></div>
+    <p class="sec-note">Πέντε χρώματα, παρμένα από την ταυτότητα taf και τον κόσμο του espresso. Το navy κυριαρχεί, η crema τονίζει, τα υπόλοιπα υποστηρίζουν.</p>
+    <div class="palette">
+      <div class="swatch">
+        <div class="chip" style="background:#1E2A52"></div>
+        <div class="info"><div class="name">Taf Navy</div><div class="hex">#1E2A52</div><div class="use">Βασικό χρώμα · quote tiles, logo</div></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#F1ECE1"></div>
+        <div class="info"><div class="name">Χαρτί</div><div class="hex">#F1ECE1</div><div class="use">Φόντο · αναπνοή στο feed</div></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#C99A5B"></div>
+        <div class="info"><div class="name">Crema</div><div class="hex">#C99A5B</div><div class="use">Accent · λεπτομέρειες, highlights</div></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#3B2A20"></div>
+        <div class="info"><div class="name">Espresso</div><div class="hex">#3B2A20</div><div class="use">Σκιές · κόκκοι, ξύλο, δέρμα</div></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#8C96AB"></div>
+        <div class="info"><div class="name">Ατμός</div><div class="hex">#8C96AB</div><div class="use">Ουδέτερο · captions, δευτερεύοντα</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Τυπογραφία</h2></div>
+    <p class="sec-note">Η λογική του λογότυπου taf: χοντρά, στρογγυλά, πεζά γράμματα για τίτλους. Αραιά κεφαλαία για ετικέτες, απλό καθαρό κείμενο για captions.</p>
+    <div class="type-board">
+      <div class="type-row">
+        <span class="type-label">Display · τίτλοι σε tiles</span>
+        <span class="t-display">πρώτα καφές.</span>
+      </div>
+      <div class="type-row">
+        <span class="type-label">Labels · κατηγορίες &amp; highlights</span>
+        <span class="t-caps">Single Origin · Ethiopia</span>
+      </div>
+      <div class="type-row">
+        <span class="type-label">Body · captions</span>
+        <p class="t-body">Φρεσκοκομμένος κάθε πρωί, από τους κόκκους της taf. Έλα να τον δοκιμάσεις στη γωνιά μας στην Κόρινθο. ☕</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Το grid</h2></div>
+    <p class="sec-note">Mockup του feed: εναλλαγή φωτογραφίας και navy quote tile σε ρυθμό «δύο φωτό — ένα quote», ώστε το προφίλ να έχει σταθερό μοτίβο όταν το βλέπεις ολόκληρο.</p>
+    <div class="phone">
+      <div class="profile">
+        <div class="avatar">e</div>
+        <div>
+          <div class="handle">@espressohub.korinthos</div>
+          <div class="bio">specialty coffee · taf beans<br>Άργους 12, Κόρινθος</div>
+        </div>
+      </div>
+      <div class="highlights">
+        <div class="hl">
+          <div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h11v8a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8Z"/><path d="M16 9h2a2.5 2.5 0 0 1 0 5h-2"/></svg></div>
+          <span>Μενού</span>
+        </div>
+        <div class="hl">
+          <div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="12" rx="6" ry="9" transform="rotate(35 12 12)"/><path d="M8 17c3-2 5-6 8-10" /></svg></div>
+          <span>Κόκκοι</span>
+        </div>
+        <div class="hl">
+          <div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg></div>
+          <span>Ο χώρος</span>
+        </div>
+        <div class="hl">
+          <div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
+          <span>Νέα</span>
+        </div>
+      </div>
+      <div class="ig-grid">
+        <div class="tile photo-cup"><span class="tag">flat lay φλιτζάνι</span></div>
+        <div class="tile photo-beans"><span class="tag">κόκκοι taf</span></div>
+        <div class="tile quote"><p>πρώτα καφές, μετά όλα τα άλλα<span class="dot">.</span></p></div>
+        <div class="tile photo-pour"><span class="tag">pour over</span></div>
+        <div class="tile photo-bar"><span class="tag">πίσω από το bar</span></div>
+        <div class="tile quote"><p>brewed in κόρινθος<span class="dot">.</span></p></div>
+        <div class="tile quote"><p>single origin season<span class="dot">.</span></p></div>
+        <div class="tile photo-latte"><span class="tag">latte art</span></div>
+        <div class="tile photo-bag"><span class="tag">συσκευασία 250g</span></div>
+      </div>
+    </div>
+    <p class="grid-caption">Τα χρωματιστά tiles είναι placeholders — δείχνουν τη σύνθεση και τους τόνους κάθε φωτογραφίας.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Content pillars</h2></div>
+    <p class="sec-note">Τέσσερις σταθερές κατηγορίες περιεχομένου, ώστε το feed να έχει ποικιλία χωρίς να χάνει συνοχή.</p>
+    <div class="pillars">
+      <div class="pillar">
+        <span class="freq">2–3 / εβδομάδα</span>
+        <h3>Το προϊόν</h3>
+        <p>Κόκκοι taf, συσκευασίες, νέες ποικιλίες, tasting notes. Φόντο κρεμ ή ξύλο, φυσικό φως.</p>
+      </div>
+      <div class="pillar">
+        <span class="freq">1–2 / εβδομάδα</span>
+        <h3>Η τέχνη</h3>
+        <p>Latte art, extraction, pour over βήμα-βήμα. Reels με κοντινά πλάνα και ήχο από τη μηχανή.</p>
+      </div>
+      <div class="pillar">
+        <span class="freq">1 / εβδομάδα</span>
+        <h3>Ο χώρος &amp; οι άνθρωποι</h3>
+        <p>Πίσω από το bar, πελάτες, γειτονιά της Κορίνθου. Πιο αυθόρμητο ύφος, stories πρώτα.</p>
+      </div>
+      <div class="pillar">
+        <span class="freq">1 / εβδομάδα</span>
+        <h3>Quote tiles</h3>
+        <p>Navy φόντο, κρεμ πεζά γράμματα, τελεία σε crema. Το σταθερό «σφραγίδα» του grid.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Φωνή &amp; hashtags</h2></div>
+    <div class="voice">
+      <div class="voice-card">
+        <h3>Τόνος στα captions</h3>
+        <ul>
+          <li>Πεζά γράμματα, μικρές προτάσεις, ζεστός τόνος — σαν κουβέντα στο bar.</li>
+          <li>Ελληνικά με λίγα coffee terms στα αγγλικά (single origin, pour over).</li>
+          <li>Πάντα ένα call to action: «έλα να τον δοκιμάσεις», «πες μας πώς τον πίνεις».</li>
+          <li>Ένα emoji το πολύ ανά caption — συνήθως ☕.</li>
+        </ul>
+      </div>
+      <div class="voice-card">
+        <h3>Σταθερά hashtags</h3>
+        <div class="tags">
+          <span>#espressohub</span>
+          <span>#tafcoffee</span>
+          <span>#specialtycoffee</span>
+          <span class="alt">#korinthos</span>
+          <span class="alt">#κόρινθος</span>
+          <span class="alt">#καφές</span>
+          <span class="alt">#greekcoffeeshops</span>
+          <span class="alt">#baristadaily</span>
+          <span class="alt">#latteart</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>espresso hub · κόρινθος · mood board v1</footer>
+</div>
